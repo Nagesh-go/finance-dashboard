@@ -26,20 +26,20 @@ public class JwtUtil {
     // Generate a token for the given email
     public String generateToken(String email) {
         return Jwts.builder()
-                .subject(email)                          // changed from setSubject()
-                .issuedAt(new Date())                   // changed from setIssuedAt()
-                .expiration(new Date(System.currentTimeMillis() + expirationMs))  // changed from setExpiration()
+                .subject(email)                          
+                .issuedAt(new Date())                   
+                .expiration(new Date(System.currentTimeMillis() + expirationMs))  
                 .signWith(getSigningKey())
                 .compact();
     }
 
     // Extract email from token
     public String extractEmail(String token) {
-        return Jwts.parser()                            // changed from parserBuilder()
-                .verifyWith(getSigningKey())            // changed from setSigningKey()
+        return Jwts.parser()                            
+                .verifyWith(getSigningKey())            
                 .build()
-                .parseSignedClaims(token)              // changed from parseClaimsJws()
-                .getPayload()                          // changed from getBody()
+                .parseSignedClaims(token)            
+                .getPayload()                          
                 .getSubject();
     }
 
